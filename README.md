@@ -15,8 +15,9 @@ confirmed on real hardware, and mark everything else as unverified.
 | 200 MHz differential clock (AA10/AB10) | ✅ |
 | Faceplate LEDs E15–E18 (active low) | ✅ |
 | SFP reference clock, 156.25 MHz on MGTREFCLK0_115 (H6/H5) | ✅ measured 156.246 MHz |
-| **SFP CN1, 1000BASE-X (1G optical Ethernet)** | ✅ links at 1000 Mb/s full duplex to a standard media converter |
-| **SFP CN2, 1000BASE-X (1G optical Ethernet)** | ✅ links at 1000 Mb/s full duplex to a standard media converter |
+| SFP CN1, 1000BASE-X (1G optical Ethernet) | ✅ links at 1000 Mb/s full duplex to a standard media converter |
+| SFP CN2, 1000BASE-X (1G optical Ethernet) | ✅ links at 1000 Mb/s full duplex to a standard media converter |
+| Faceplate SMD LEDs | ✅ |
 | On-board SMD LEDs (8 fitted) | ✅ |
 | DIP switches D19 / C19 | ✅ |
 | 50 MHz clock (D24) | ✅ |
