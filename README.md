@@ -29,45 +29,66 @@ confirmed on real hardware, and mark everything else as unverified.
 
 | Path | Contents |
 |---|---|
-| [docs/board.md](docs/board.md) | Board overview: parts, power, JTAG, LEDs, flash, I/O banks |
-| [docs/pinout.md](docs/pinout.md) | Pinout: 57 GPIO test points, 70 DDR3 signals, PCIe/GT |
-| [docs/ddr3.md](docs/ddr3.md) | How to get DDR3 running, settings specific to this board, debugging findings |
-| [docs/jtag.md](docs/jtag.md) | JTAG connector pin order; wiring table for building a programmer from an Akizuki AE-FT232HL + AE-LCNV4-MOSFET |
-| [docs/uart.md](docs/uart.md) | UART wiring (TP3/TP4), using JTAG and UART at the same time |
-| [docs/ubuntu_setup.md](docs/ubuntu_setup.md) | Environment setup on Ubuntu 24.04 (Vivado 2025.2, openFPGALoader, LiteX, openXC7) and the versions tested |
-| [mig/](mig/) | Vivado MIG (DDR3) configuration file (`.prj`), block design, MicroBlaze test firmware |
-| [examples/openxc7-led/](examples/openxc7-led/) | Minimal LED blink example (open-source toolchain) |
+| [docs/board.md](docs/board.md) | Board overview: parts, FPGA resources, I/O banks, power, JTAG, flash, LEDs, switches |
+| [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, switches, test points, J7 and J9 headers, SFP, PCIe, DDR2 |
+| [docs/sfp.md](docs/sfp.md) | 1000BASE-X on the SFP cages: the 156.25 MHz refclk problem and the fix, verified results |
+| [docs/jtag.md](docs/jtag.md) | JTAG connectors J11/J13, 1.8 V levels, programming commands |
+| [docs/uart.md](docs/uart.md) | UART on J7 (DTX/DRX), wiring to a USB-UART adapter |
+| [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, GT sites |
+| [docs/build_setup.md](docs/build_setup.md) | Tool versions used, building with Vivado on Windows and Linux, LiteX |
+| [constraints/](constraints/) | Master XDC for the whole board (everything commented out) and a PCIe XDC |
+| [data/j7_pinout.csv](data/j7_pinout.csv) | J7 pin map in machine-readable form |
+| [patches/](patches/) | Proposed comment patch for the LiteX-WR-NIC target (UART location) |
+| [examples/vivado-bringup/](examples/vivado-bringup/) | Bring-up bitstream: LEDs, switches, both clocks, UART "hello" on J7 |
 
 ## Key points to know first
 
-- **Power is 12 V.** There are two ways to supply it ([docs/board.md](docs/board.md#power)).
-  - Through connector J4. The mating part is a Molex 2.5 mm pitch wire-to-board housing, 2 positions (5264-02). Left is 12 V, right is GND.
-  - Plug the board into a PCIe riser of the kind used for crypto mining and power it from the PCIe slot.
-- **The JTAG VREF is 1.8 V** (measured about 1.9 V). Don't connect a 3.3 V-only programmer directly. Starting from the DIP switch side, the connector pin order is TMS, TDI, TDO, TCK, GND, VREF ([docs/jtag.md](docs/jtag.md)).
-- **DDR3 uses `SSTL15` without DCI.** The `SSTL15_T_DCI` in the vendor material is wrong; used as is, calibration fails completely.
-- **Bank 32 (TP55–58) is an HP bank**, max 1.8 V. Don't connect 3.3 V signals to it.
-- **TP22 (D23)** is the other half of the differential pair of clock pin D24. Don't use it as general-purpose I/O.
+- **Power comes from the PCIe slot** (all tests used a slot or a riser). A
+  `PCI_12V / +12V` jumper suggests an external 12 V input, but that hasn't
+  been checked ([docs/board.md](docs/board.md#power)).
+- **The JTAG VREF is 1.8 V.** Don't connect a 3.3 V-only programmer directly.
+  Use J13; pin order is TMS, TDI, TDO, TCK, GND, VREF
+  ([docs/jtag.md](docs/jtag.md)).
+- **The SFP reference clock is 156.25 MHz, not 125 MHz.** The Xilinx
+  1G/2.5G PCS/PMA core ignores its `RefClkRate` setting on 7-series and runs
+  the link at 1.5625 Gb/s instead of 1.25 Gb/s. Two of these boards still
+  link to each other, but standard 1G equipment won't. The fix is two XDC
+  overrides ([docs/sfp.md](docs/sfp.md)).
+- **The main clock is the 200 MHz oscillator on AA10/AB10** (bank 33, an HP
+  bank at 1.8 V). Use `LVDS` or `DIFF_SSTL18_II`, not a 3.3 V standard.
+- **The 50 MHz clock on D24 is the N side of an SRCC pair.** Vivado needs
+  `CLOCK_DEDICATED_ROUTE FALSE` for it, and the vendor notes that it doesn't
+  work on some boards. Prefer the 200 MHz clock.
+- **Banks 33 and 34 are HP banks** (max 1.8 V; DDR2 and the 200 MHz clock).
+  Don't connect 3.3 V signals to them.
 
-## GPIO and bank voltages (summary of findings)
+## GPIO and bank voltages (summary)
 
-There are 57 GPIO test points. The TP-number-to-FPGA-pin table and a drawing of where they sit on the board are in [docs/pinout.md](docs/pinout.md).
+Bank types come from the Vivado package data for XC7K70T-FBG676. The
+voltages are what all known designs use for these banks; they haven't been
+measured on the board.
 
-| Bank | Type | Voltage | Test points |
+| Bank | Type | Voltage | What's on it |
 |---|---|---|---|
-| 12 | HR | VCCO not measured. TP3/TP4 work as an LVCMOS33 UART | TP3–8, TP38, TP41, TP42, TP45, TP46, TP49–54, TP60–66 |
-| 13 | HR | **3.3 V measured** (TP10, TP13, TP33) | TP1, TP2, TP9–14, TP31–37, TP39, TP40, TP43, TP44 |
-| 14 | HR | **3.3 V measured** (TP23, TP25, TP29) | TP21–30 (don't use TP22) |
-| 32 | **HP** | Not measured. **Max 1.8 V** | TP55–58 |
-| 33 / 34 | HP | 1.5 V (SSTL15) | DDR3 only |
-| 0 | — | **1.8 V** (JTAG VREF measured about 1.9 V) | JTAG |
+| 13 | HR | 3.3 V (LVCMOS33) | J7 header (part), J9 header, UART DTX/DRX |
+| 14 | HR | 3.3 V (LVCMOS33) | J7 header (part), SMD LEDs, 50 MHz clock, config flash |
+| 15 | HR | 3.3 V (LVCMOS33) | Faceplate LEDs, DIP switches, test points |
+| 16 | HR | 3.3 V (LVCMOS33) | SFP control/I2C, PCIe PERST#, test points |
+| 33 | **HP** | 1.8 V | 200 MHz clock, DDR2 address/control |
+| 34 | **HP** | 1.8 V | DDR2 data |
+| 0 | config | 1.8 V | JTAG (VREF 1.8 V) |
+| 115 | GTX | — | SFP CN1 (lane 3), SFP CN2 (lane 2), 156.25 MHz refclk |
+| 116 | GTX | — | PCIe lanes 0–3, 100 MHz PCIe refclk |
 
 | Use | Pin | Status |
 |---|---|---|
-| Clock, 50 MHz | D24 (LVCMOS33) | Verified on hardware |
-| LED D5 | C21 (LVCMOS33) | Verified on hardware. The other 11 LEDs are on a circuit separate from the GPIO test points |
-| UART TX / RX | TP3 (V23) / TP4 (U22) | Verified on hardware |
-
-The vendor's LED sample sets the clock and LED to `LVCMOS18`, but bank 14 measures 3.3 V. Use `LVCMOS33` in your own designs.
+| Clock, 200 MHz | AA10 / AB10 (LVDS) | Verified |
+| Clock, 50 MHz | D24 (LVCMOS33) | Verified. Needs `CLOCK_DEDICATED_ROUTE FALSE` |
+| Faceplate LEDs | E15, E16, E17, E18 (LVCMOS33, active low) | Verified |
+| SMD LEDs (8 fitted) | D26, D25, C26, C21, G25, F25, E26, E25 (LVCMOS33) | Verified |
+| DIP switches | D19 / C19 (LVCMOS33) | Verified |
+| SFP CN1 TX_DISABLE / LOS / RS0 / RS1 | B9 / C11 / D9 / D11 | Verified |
+| UART TX / RX (J7 DTX / DRX) | T19 / U19 (LVCMOS33) | Verified |
 
 ## About vendor materials
 
