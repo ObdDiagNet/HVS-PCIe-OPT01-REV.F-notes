@@ -36,7 +36,6 @@ confirmed on real hardware, and mark everything else as unverified.
 | [docs/jtag.md](docs/jtag.md) | JTAG connectors J11/J13, 1.8 V levels, programming commands |
 | [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, GT sites |
 | [constraints/](constraints/) | Master XDC for the whole board (everything commented out) and a PCIe XDC |
-| [data/j7_pinout.csv](data/j7_pinout.csv) | J7 pin map in machine-readable form |
 | [examples/](examples/) | Bring-up bitstream: LEDs, switches, both clocks, UART "hello" on J7 |
 
 ## Key points to know first
