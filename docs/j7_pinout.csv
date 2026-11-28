@@ -1,0 +1,41 @@
+connector,column,row,pin,silk_label,fpga_pin,note
+J7,1,bottom,1,unlabelled,,presumed GND - verify with continuity
+J7,1,top,2,unlabelled,,presumed GND - verify with continuity
+J7,2,bottom,3,B0_0,J23,
+J7,2,top,4,B0_1,H24,
+J7,3,bottom,5,B0_2,L23,
+J7,3,top,6,B0_3,K23,
+J7,4,bottom,7,B0_4,G24,
+J7,4,top,8,B0_5,F24,
+J7,5,bottom,9,B0_6,F23,
+J7,5,top,10,B0_7,E23,
+J7,6,bottom,11,G0_0,M19,
+J7,6,top,12,G0_1,C24,
+J7,7,bottom,13,G0_2,C22,
+J7,7,top,14,G0_3,N21,
+J7,8,bottom,15,G0_4,M21,
+J7,8,top,16,G0_5,L22,
+J7,9,bottom,17,G0_6,K22,
+J7,9,top,18,G0_7,J21,
+J7,10,bottom,19,unlabelled,,presumed GND - verify with continuity
+J7,10,top,20,unlabelled,,presumed GND - verify with continuity
+J7,11,bottom,21,R0_0,H22,
+J7,11,top,22,R0_1,G22,
+J7,12,bottom,23,R0_2,F22,
+J7,12,top,24,R0_3,E21,
+J7,13,bottom,25,R0_4,D21,
+J7,13,top,26,R0_5,N19,
+J7,14,bottom,27,R0_6,P20,
+J7,14,top,28,R0_7,P21,
+J7,15,bottom,29,CC_D0,R22,
+J7,15,top,30,CC_D1,T22,
+J7,16,bottom,31,CC_D2,R21,
+J7,16,top,32,CC_D3,T20,
+J7,17,bottom,33,LVAL,U20,PPS output in litex_wr_nic
+J7,17,top,34,FVAL,T18,WR clock output in litex_wr_nic
+J7,18,bottom,35,DVAL,M20,
+J7,18,top,36,PCLK,D23,
+J7,19,bottom,37,DTX,T19,WR UART FPGA TX - adapter RXD
+J7,19,top,38,DRX,U19,WR UART FPGA RX - adapter TXD
+J7,20,bottom,39,unlabelled,,presumed GND - verify with continuity
+J7,20,top,40,unlabelled,,presumed GND - verify with continuity

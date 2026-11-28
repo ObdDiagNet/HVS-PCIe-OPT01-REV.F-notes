@@ -48,7 +48,7 @@ Pin numbering is derived from the square pin-1 pad (left end of the bottom
 row) and standard dual-row numbering: odd pins on the bottom row, even pins
 on the top row. The vendor table names the signals but gives no header pin
 numbers, so **trust the silkscreen labels over the numbers**. The same data
-is in [../data/j7_pinout.csv](../data/j7_pinout.csv).
+is in [../data/j7_pinout.csv](../docs/j7_pinout.csv).
 
 | Pin | Label | FPGA | Bank | | Pin | Label | FPGA | Bank |
 |---|---|---|---|---|---|---|---|---|
