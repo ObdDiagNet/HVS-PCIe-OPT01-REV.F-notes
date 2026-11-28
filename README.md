@@ -1,4 +1,4 @@
-# HVS PCIe-DP01 (K7-160T-DP) board notes
+# HVS PCIe-OPT01 rev.F board notes
 
 (Kintex-7 **XC7K70T-FBG676-1**, board revision **REV.F**, two SFP cages).
 The silkscreen reads "PCIe-OPT01 REV.F". 
@@ -12,11 +12,18 @@ confirmed on real hardware, and mark everything else as unverified.
 | Item | Status |
 |---|---|
 | JTAG detection and SRAM programming | ✅ openFPGALoader + FT232H |
-| 50 MHz clock (D24), LED D5 (C21) | ✅ |
-| UART (TP3/TP4) | ✅ 115200 bps / 1 Mbps |
-| **DDR3 512 MB (32-bit, 2 chips)** | ✅ LiteX + LiteDRAM + Vivado, zero errors in a full-range memtest |
-| DDR3 (MIG 7 Series) | ❌ Calibration never completes (only the configuration files and steps to reproduce are included) |
-| PCIe / DisplayPort | Not tested |
+| 200 MHz differential clock (AA10/AB10) | ✅ |
+| Faceplate LEDs E15–E18 (active low) | ✅ |
+| SFP reference clock, 156.25 MHz on MGTREFCLK0_115 (H6/H5) | ✅ measured 156.246 MHz |
+| **SFP CN1, 1000BASE-X (1G optical Ethernet)** | ✅ links at 1000 Mb/s full duplex to a standard media converter |
+| **SFP CN2, 1000BASE-X (1G optical Ethernet)** | ✅ links at 1000 Mb/s full duplex to a standard media converter |
+| On-board SMD LEDs (8 fitted) | ✅ |
+| DIP switches D19 / C19 | ✅ |
+| 50 MHz clock (D24) | ✅ |
+| UART on header J7 (DTX/DRX) | ✅ |
+| DDR2 (2 chips) | ✅ |
+| PCIe | Not tested |
+| SPI configuration flash | ✅ |
 
 ## Directory layout
 
