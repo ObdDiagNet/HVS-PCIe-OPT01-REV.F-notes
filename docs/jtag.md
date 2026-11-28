@@ -26,7 +26,7 @@ Molex 1.25 mm 51021-0600
 | AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | yes | Works with the Vivado hardware manager. Used for the tested designs |
 | [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | yes (1.8–5 V) | Works with both Vivado and openFPGALoader |
 | FT232H / FT2232H module | **no** (3.3 V) | Needs a level shifter that supports 1.8 V. With openFPGALoader |
-<br>
+
 <img src="images/programmer.png" alt="Xilinx-compatible USB JTAG programmer clone" width="300" height="250">
 <br>
 
@@ -34,15 +34,15 @@ Molex 1.25 mm 51021-0600
 
 | Board JTAG (from DIP switch side) | Signal | Level shifter LV side | Level shifter HV side | AE-FT232HL |
 |---|---|---|---|---|
-| 1 | TMS | LV4 (pin 7) | HV4 (pin 6) | J2-10 **AD3** |
-| 2 | TDI | LV2 (pin 11) | HV2 (pin 2) | J2-8 **AD1** |
-| 3 | TDO | LV3 (pin 8) | HV3 (pin 5) | J2-9 **AD2** |
-| 4 | TCK | LV1 (pin 12) | HV1 (pin 1) | J2-7 **AD0** |
-| 5 | GND | GND (pin 10) | GND (pin 3) | J2-6 **GND** |
-| 6 | VREF | **LV** (pin 9) | **HV** (pin 4) | J2-3 **3V3** |
+| 1 | TMS | LV4 (pin 7) | HV4 (pin 6) | J2-10 AD3 |
+| 2 | TDI | LV2 (pin 11) | HV2 (pin 2) | J2-8 AD1 |
+| 3 | TDO | LV3 (pin 8) | HV3 (pin 5) | J2-9 AD2 |
+| 4 | TCK | LV1 (pin 12) | HV1 (pin 1) | J2-7 AD0 |
+| 5 | GND | GND (pin 10) | GND (pin 3) | J2-6 GND |
+| 6 | VREF | LV (pin 9) | HV (pin 4) | J2-3 3V3 |
 
 - Level shifter power pins: connect LV to the board's VREF (about 1.9 V) and HV to the FT232HL's 3V3.
-- All four channels (1–4) use the same circuit, so any signal can go on any channel. The table above is one example. What matters is the **mapping of AD0–AD3 to signals** on the FT232HL side and the **HV/LV orientation**.
+- All four channels (1–4) use the same circuit, so any signal can go on any channel. The table above is an example.
 - Do not connect the FT232HL's 3V3 to the board's VREF.
 
 ### Caution: level shifter voltage range
