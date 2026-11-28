@@ -5,10 +5,10 @@
 <rect x="48" y="138" width="880" height="88" rx="4" fill="#1d1d1d"/>
 <circle cx="70" cy="160" r="9" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="70" cy="160" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(74,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">2 GND?</text>
+<text transform="translate(74,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">2 GND</text>
 <rect x="61" y="195" width="18" height="18" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="70" cy="204" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(74,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">1 GND?</text>
+<text transform="translate(74,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">1 GND</text>
 <circle cx="114" cy="160" r="9" fill="#d4a017" stroke="#fff" stroke-width="1.5"/>
 <circle cx="114" cy="160" r="3.5" fill="#1d1d1d"/>
 <text transform="translate(118,132) rotate(-90)" text-anchor="start" font-size="12" fill="#111">4 B0_1 H24</text>
@@ -59,10 +59,10 @@
 <text transform="translate(426,232) rotate(-90)" text-anchor="end" font-size="12" fill="#111">17 G0_6 K22</text>
 <circle cx="466" cy="160" r="9" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="466" cy="160" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(470,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">20 GND?</text>
+<text transform="translate(470,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">20 GND</text>
 <circle cx="466" cy="204" r="9" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="466" cy="204" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(470,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">19 GND?</text>
+<text transform="translate(470,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">19 GND</text>
 <circle cx="510" cy="160" r="9" fill="#d4a017" stroke="#fff" stroke-width="1.5"/>
 <circle cx="510" cy="160" r="3.5" fill="#1d1d1d"/>
 <text transform="translate(514,132) rotate(-90)" text-anchor="start" font-size="12" fill="#111">22 R0_1 G22</text>
@@ -119,14 +119,14 @@
 <text transform="translate(866,232) rotate(-90)" text-anchor="end" font-size="12" font-weight="bold" fill="#e8412c">37 DTX T19</text>
 <circle cx="906" cy="160" r="9" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="906" cy="160" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(910,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">40 GND?</text>
+<text transform="translate(910,132) rotate(-90)" text-anchor="start" font-size="12" fill="#777">40 GND</text>
 <circle cx="906" cy="204" r="9" fill="#8a8a8a" stroke="#fff" stroke-width="1.5"/>
 <circle cx="906" cy="204" r="3.5" fill="#1d1d1d"/>
-<text transform="translate(910,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">39 GND?</text>
+<text transform="translate(910,232) rotate(-90)" text-anchor="end" font-size="12" fill="#777">39 GND</text>
 <text x="40" y="164" text-anchor="end" font-size="12" fill="#111">top row (even)</text>
 <text x="40" y="208" text-anchor="end" font-size="12" fill="#111">bottom row (odd)</text>
 <rect x="-70" y="327" width="14" height="14" fill="#e8412c"/><text x="-50" y="338" font-size="12" fill="#111">UART: DTX = FPGA TX (to adapter RXD), DRX = FPGA RX (from adapter TXD), 3.3 V</text>
-<rect x="560" y="327" width="14" height="14" fill="#8a8a8a"/><text x="580" y="338" font-size="12" fill="#111">unlabelled, presumed GND: check continuity first</text>
+<rect x="560" y="327" width="14" height="14" fill="#8a8a8a"/><text x="580" y="338" font-size="12" fill="#111">GND</text>
 <text x="996" y="338" text-anchor="end" font-size="12" fill="#555">square pad = pin 1</text>
 </g>
 </svg>

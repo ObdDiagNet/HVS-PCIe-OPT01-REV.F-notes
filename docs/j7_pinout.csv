@@ -1,6 +1,6 @@
 connector,column,row,pin,silk_label,fpga_pin,note
-J7,1,bottom,1,unlabelled,,presumed GND - verify with continuity
-J7,1,top,2,unlabelled,,presumed GND - verify with continuity
+J7,1,bottom,1,unlabelled,,GND
+J7,1,top,2,unlabelled,,GND
 J7,2,bottom,3,B0_0,J23,
 J7,2,top,4,B0_1,H24,
 J7,3,bottom,5,B0_2,L23,
@@ -17,8 +17,8 @@ J7,8,bottom,15,G0_4,M21,
 J7,8,top,16,G0_5,L22,
 J7,9,bottom,17,G0_6,K22,
 J7,9,top,18,G0_7,J21,
-J7,10,bottom,19,unlabelled,,presumed GND - verify with continuity
-J7,10,top,20,unlabelled,,presumed GND - verify with continuity
+J7,10,bottom,19,unlabelled,,GND
+J7,10,top,20,unlabelled,,GND
 J7,11,bottom,21,R0_0,H22,
 J7,11,top,22,R0_1,G22,
 J7,12,bottom,23,R0_2,F22,
@@ -37,5 +37,5 @@ J7,18,bottom,35,DVAL,M20,
 J7,18,top,36,PCLK,D23,
 J7,19,bottom,37,DTX,T19,WR UART FPGA TX - adapter RXD
 J7,19,top,38,DRX,U19,WR UART FPGA RX - adapter TXD
-J7,20,bottom,39,unlabelled,,presumed GND - verify with continuity
-J7,20,top,40,unlabelled,,presumed GND - verify with continuity
+J7,20,bottom,39,unlabelled,,GND
+J7,20,top,40,unlabelled,,GND
