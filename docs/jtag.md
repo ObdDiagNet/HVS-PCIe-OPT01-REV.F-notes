@@ -60,23 +60,6 @@ The AE-LCNV4-MOSFET manual gives a **minimum LV voltage of 2.5 V** (from the abs
 
 With the wiring above, JTAG detection and SRAM programming worked without problems on this board. If operation becomes unstable, try a lower TCK frequency or use a level-shifter IC rated for 1.8 V.
 
-## Using the included JTAG adapter board
-
-The included adapter board has a 6-pin connector. With the cable exiting to the left as in the photo, the pins from top to bottom are VREF, GND, TCK, TDO, TDI, TMS. This is the reverse of the order on the board's connector. Wire colors on the included cable:
-
-| From top | Wire color | Signal |
-|---|---|---|
-| 1 | Red | VREF |
-| 2 | Black | GND |
-| 3 | Yellow | TCK |
-| 4 | Green | TDO |
-| 5 | Blue | TDI |
-| 6 | White | TMS |
-
-The wire colors were matched by eye; continuity was not checked. To use the adapter, take the "Board JTAG" column of the wiring table above and connect each signal to the same signal on this adapter board instead.
-
-The included Xilinx-compatible cable (USB ID `03fd:000f`) has incompatible firmware. It could not communicate with either openFPGALoader or xc3sprog.
-
 ## Software
 
 Use openFPGALoader (on Ubuntu: `sudo apt install openfpgaloader`). See [ubuntu_setup.md](ubuntu_setup.md) for installation.
@@ -92,16 +75,11 @@ If everything is connected correctly, it reports idcode `0x364c093`, manufacture
 Program SRAM (lost at power-off):
 
 ```sh
-openFPGALoader -c ft232 --fpga-part xc7k160tffg676 -m design.bit
+openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -m design.bit
 ```
 
 Back up the flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
-
 ```sh
-openFPGALoader -c ft232 --fpga-part xc7k160tffg676 --dump-flash --file-size 0x800000 backup.bin
-```
-
-openFPGALoader has no profile for this board, so pass `--fpga-part xc7k160tffg676` explicitly.
-Writing to SPI flash (`-f`) has not been tested yet.
+openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -f --verify design.bit
 
 To use UART at the same time (two FTDI devices), see [uart.md](uart.md).
