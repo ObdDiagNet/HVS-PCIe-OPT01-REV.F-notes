@@ -89,14 +89,9 @@ measured on the board.
 | SFP CN1 TX_DISABLE / LOS / RS0 / RS1 | B9 / C11 / D9 / D11 | Verified |
 | UART TX / RX (J7 DTX / DRX) | T19 / U19 (LVCMOS33) | Verified |
 
-## About vendor materials
-
-After consideration, the vendor material that came with the board (pin table, sample projects, bitstreams) is not published here.
-This repository holds only results from measurements and tests on the board and from cross-checking the material. Where the material and the hardware disagree (the DDR3 IOSTANDARD, the bank 14 voltage and so on), each document says so.
-
 ## Related repositories
 
-- [applesorce/k7-160t-dp-litex](https://github.com/applesorce/k7-160t-dp-litex): LiteX platform/target with working 512 MB DDR3 (LiteDRAM + Vivado, BSD-2-Clause)
+- [enjoy-digital/litex_wr_nic](https://github.com/enjoy-digital/litex_wr_nic):  LiteX-based White Rabbit NIC
 
 ## License
 
