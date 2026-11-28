@@ -66,7 +66,7 @@ it first:
 
 ```sh
 openFPGALoader -c <cable> --fpga-part xc7k70tfbg676 --detect
-openFPGALoader -c <cable> --fpga-part xc7k70tfbg676 -m <build>.bit
+openFPGALoader -c <cable> --fpga-part xc7k70tfbg676 -m design.bit
 ```
 
 ## LEDs
