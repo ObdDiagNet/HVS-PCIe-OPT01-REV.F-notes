@@ -1,8 +1,8 @@
-# HVS PCIe-OPT01 rev.F board overview
+# HVS PCIe-OPT01 REV.F board overview
 
 The board is the **HVS PCIe-OPT01** from HyVISION SYSTEM. Its silkscreen
 reads "HVS / HyVISION SYSTEM", "PCIe-OPT01" and "REV.F". It's a PCIe card
-with a Kintex-7, two SFP cages on the bracket and DDR2 memory, and has
+with a Kintex-7, two SFP cages on the bracket and DDR2 memory and has
 almost no official SDK or examples.
 
 ## Main components
@@ -12,10 +12,10 @@ almost no official SDK or examples.
 | FPGA | Xilinx Kintex-7 **XC7K70T-FBG676-1** | Recognized via JTAG (IDCODE 0x3647093). Chip markings are hidden by the heatsink and cannot be confirmed. |
 | DDR2 | Samsung **K4T1G164QG-BCE7** ×2 (1Gbit 64M × 16-bit = 128MB) | Verified on the board |
 | Config flash | Micron **N25Q64**(64Mbit / 8MB SPI) | Detected by openFPGALoader | 
-| Clocks | 200 MHz differential oscillator (AA10/AB10); 50 MHz oscillator (D24); 156.25 MHz GTX refclk (MGTREFCLK0_115); PCIe 100 MHz from the slot | 200 MHz and 156.25 MHz verified; 156.25 MHz measured at 156.246 MHz |
+| Clocks | 200 MHz differential oscillator (AA10/AB10); 50 MHz oscillator (D24); 156.25 MHz GTX refclk (MGTREFCLK0_115); PCIe 100 MHz from the slot | 200 MHz, 50 MHz and 156.25 MHz verified; 156.25 MHz measured at 156.246 MHz |
 | Optical | 2 SFP cages: CN1 (upper) and CN2 (lower) | Both verified with 1G modules |
 | Host interface | PCIe edge connector, x4 wired | Not tested |
-| Headers | J7 (2×20), J9 (2×8 extension), J13 (6-pin JTAG) |
+| Headers | J7 (2×20), J9 (2×8 extension), J11 and J13 (6-pin JTAG) |
 | Cooling | Heatsink and fan on the FPGA |
 
 ## FPGA resources (XC7K70T)
@@ -48,26 +48,12 @@ All designs drive banks 13–16 with LVCMOS33. Details are in
 
 ## Power
 
-The card is powered from the PCIe slot (all known tests used a PCIe slot or
-riser). The silkscreen shows rails labelled +1.0V, +1.8V and +3.3V.
-Near the top-left corner there's a jumper labelled `PCI_12V / +12V`, which
-suggests the 12 V input can also come from an external connector. This
-hasn't been checked, and the current draw hasn't been measured.
+The card is powered from the PCIe slot. Near the top-left corner there's a jumper **J3** labelled `PCI_12V / +12V`, which
+suggests the 12 V input can also come from an external connector. Not sure about that.
 
 ## JTAG
 
-JTAG runs at **1.8 V** (VREF 1.8 V). There is 6-pin connectors, J13, with pin order TMS, TDI, TDO, TCK, GND, VREF. See [jtag.md](jtag.md).
-
-## Configuration flash backup
-
-Before writing anything to the flash, save the factory contents over JTAG.
-This hasn't been done on this board yet. The flash size is unknown, so detect
-it first:
-
-```sh
-openFPGALoader -c <cable> --fpga-part xc7k70tfbg676 --detect
-openFPGALoader -c <cable> --fpga-part xc7k70tfbg676 -m design.bit
-```
+JTAG runs at **1.8 V** (VREF 1.8 V). There ate two 6-pin connectors, J11 and J13, with pin order TMS, TDI, TDO, TCK, GND, VREF. See [jtag.md](jtag.md).
 
 ## LEDs
 
@@ -97,7 +83,3 @@ cage). Active low, verified.
 | D9 | E25 | 14 | `user_led 7` |
 
 D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not mounted.
-
-## DIP switches
-
-A 2-position DIP switch, D19 and C19 (bank 15, LVCMOS33). They are active-high, it reads 1 when the switch is ON.

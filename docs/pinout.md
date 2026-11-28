@@ -21,16 +21,23 @@ FPGA package pin names (e.g., C21), board component numbers (e.g., LED D5, conne
 - The vendor guide warns that "the 50 MHz oscillator can't be used on some
   boards". Prefer the 200 MHz clock.
 
-## LEDs and switches
+## LEDs
 
-| Signal | FPGA pin | Bank | Polarity | Status |
-|---|---|---|---|---|
-| Faceplate red 1 / green 1 | E15 / E16 | 15 | active low | Verified |
-| Faceplate red 2 / green 2 | E17 / E18 | 15 | active low | Verified |
-| SMD LEDs D5, D3, D6, D4 | D26, D25, C26, C21 | 14 | active high | Verified |
-| SMD LEDs D8, D7, D10, D9 | G25, F25, E26, E25 | 14 | active high | Verified |
-| SMD LEDs D12, D14, D13, D15 | J26, J25, H26, G26 | 14 | — | Not populated |
-| DIP switch 1 / 2 | D19 / C19 | 15 | active-high | Verified |
+**SMD LEDs on the board.** Eight are fitted. Polarity is active high.
+
+| Designator | FPGA pin | Bank |
+|---|---|---|
+| D5 | D26 | 14 |
+| D3 | D25 | 14 |
+| D6 | C26 | 14 |
+| D4 | C21 | 14 |
+| D8 | G25 | 14 |
+| D7 | F25 | 14 |
+| D10 | E26 | 14 |
+| D9 | E25 | 14 |
+
+D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not mounted.
+
 
 See [board.md](board.md#leds) for the LED layout and the polarity question.
 
@@ -167,3 +174,12 @@ Verified on the board. Address and control signals are in bank
 | clk_p / clk_n (2 pairs) | V11 / W11, V8 / V7 | 33 |
 | cs_n (chip 1 / chip 2) | AD9 / AB12 | 33 |
 | odt (chip 1 / chip 2) | AA13 / AA12 | 33 |
+
+## DIP switches
+
+A 2-position DIP switch, D19 and C19 (bank 15, LVCMOS33). They are active-high, it reads 1 when the switch is ON.
+
+| Switch | FPGA pin | Bank |
+|---|---|---|
+| J12-1 | D19 | 15 |
+| J12-2 | C19 | 15 |
