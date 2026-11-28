@@ -56,7 +56,7 @@ Check detection:
 openFPGALoader -c ft232 --detect
 ```
 
-If everything is connected correctly, it reports idcode `0x364c093`, manufacturer xilinx, family kintex7, model xc7k160t, irlength 6.
+If everything is connected correctly, it reports idcode `0x3647093`, manufacturer xilinx, family kintex7, model xc7k160t, irlength 6.
 
 Program SRAM:
 

@@ -53,7 +53,7 @@ suggests the 12 V input can also come from an external connector. Not sure about
 
 ## JTAG
 
-JTAG runs at **1.8 V** (VREF 1.8 V). There ate two 6-pin connectors, J11 and J13, with pin order TMS, TDI, TDO, TCK, GND, VREF. See [jtag.md](jtag.md).
+JTAG runs at **1.8 V** (VREF 1.8 V). There are two 6-pin connectors, J11 and J13, with pin order TMS, TDI, TDO, TCK, GND, VREF. See [jtag.md](jtag.md).
 
 ## LEDs
 
@@ -71,15 +71,15 @@ cage). Active low, verified.
 
 **SMD LEDs on the board.** Eight are fitted. Polarity is active high.
 
-| Designator | FPGA pin | Bank | LiteX resource |
-|---|---|---|---|
-| D5 | D26 | 14 | `user_led 0` |
-| D3 | D25 | 14 | `user_led 1` |
-| D6 | C26 | 14 | `user_led 2` |
-| D4 | C21 | 14 | `user_led 3` |
-| D8 | G25 | 14 | `user_led 4` |
-| D7 | F25 | 14 | `user_led 5` |
-| D10 | E26 | 14 | `user_led 6` |
-| D9 | E25 | 14 | `user_led 7` |
+| Designator | FPGA pin | Bank |
+|---|---|---|
+| D5 | D26 | 14 |
+| D3 | D25 | 14 |
+| D6 | C26 | 14 |
+| D4 | C21 | 14 |
+| D8 | G25 | 14 |
+| D7 | F25 | 14 |
+| D10 | E26 | 14 |
+| D9 | E25 | 14 |
 
 D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not mounted.
