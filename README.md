@@ -49,11 +49,9 @@ confirmed on real hardware, and mark everything else as unverified.
 - **The JTAG VREF is 1.8 V.** Don't connect a 3.3 V-only programmer directly.
   Use J13; pin order is TMS, TDI, TDO, TCK, GND, VREF
   ([docs/jtag.md](docs/jtag.md)).
-- **The SFP reference clock is 156.25 MHz, not 125 MHz.** The Xilinx
+- **The SFP reference clock is 156.25 MHz.** The Xilinx
   1G/2.5G PCS/PMA core ignores its `RefClkRate` setting on 7-series and runs
-  the link at 1.5625 Gb/s instead of 1.25 Gb/s. Two of these boards still
-  link to each other, but standard 1G equipment won't. The fix is two XDC
-  overrides ([docs/sfp.md](docs/sfp.md)).
+  the link at 1.5625 Gb/s instead of 1.25 Gb/s. ([docs/sfp.md](docs/sfp.md)).
 - **The main clock is the 200 MHz oscillator on AA10/AB10** (bank 33, an HP
   bank at 1.8 V). Use `LVDS` or `DIFF_SSTL18_II`, not a 3.3 V standard.
 - **The 50 MHz clock on D24 is the N side of an SRCC pair.** Vivado needs
@@ -98,7 +96,6 @@ This repository holds only results from measurements and tests on the board and 
 ## Related repositories
 
 - [applesorce/k7-160t-dp-litex](https://github.com/applesorce/k7-160t-dp-litex): LiteX platform/target with working 512 MB DDR3 (LiteDRAM + Vivado, BSD-2-Clause)
-- [applesorce/K7-160t-dp-UberDDR3](https://github.com/applesorce/K7-160t-dp-UberDDR3): UberDDR3 running standalone. Zero errors in a BIST over the full 512 MB (a separate repository because it's GPLv3)
 
 ## License
 
