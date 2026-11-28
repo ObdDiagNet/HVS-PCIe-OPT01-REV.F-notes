@@ -19,26 +19,6 @@ Molex 1.25 mm 51021-0600
 - VREF is a voltage the board supplies. The programmer uses it as the reference for signal levels. Do not drive voltage into it from outside.
 - **Do not connect a 3.3 V programmer directly.** You need level shifting.
 
-## A JTAG programmer built only from Akizuki parts
-
-| Programmer | 1.8 V | Notes |
-|---|---|---|
-| AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | yes | Works with the Vivado hardware manager. Used for the tested designs |
-| Digilent JTAG-HS2 / HS3 | yes (1.8–5 V) | Works with both Vivado and openFPGALoader |
-| FT232H / FT2232H module | **no** (3.3 V) | Needs a level shifter that supports 1.8 V |
-
-### AE-FT232HL setup
-
-- Short both jumpers **JP3** and **JP4**. This is the factory default.
-  - JP3: feeds 5 V from the USB bus to the 5V0 pin.
-  - JP4: feeds the 3.3 V output to VCCIO, so the I/O runs at 3.3 V.
-- USB bus power alone is enough.
-- In FT232H MPSSE mode the JTAG pins are fixed: AD0 = TCK, AD1 = TDI, AD2 = TDO, AD3 = TMS.
-- **MPSSE needs no prior setup, such as rewriting the EEPROM with FT_Prog.** The module works as shipped.
-  - openFPGALoader switches the FT232H into MPSSE mode in software on every connection (`ftdi_set_bitmode` with `BITMODE_MPSSE`).
-  - `-c ft232` looks for the standard FT232H VID/PID `0403:6014`.
-  - Do not change the VID/PID in the EEPROM. A unit with a changed VID/PID will no longer be found.
-
 ### Wiring table
 
 | Board JTAG (from DIP switch side) | Signal | Level shifter LV side | Level shifter HV side | AE-FT232HL |
@@ -81,5 +61,3 @@ openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -m design.bit
 Back up the flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
 ```sh
 openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -f --verify design.bit
-
-To use UART at the same time (two FTDI devices), see [uart.md](uart.md).
