@@ -100,4 +100,4 @@ D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not mounted.
 
 ## DIP switches
 
-A 2-position DIP switch, D19 and C19 (bank 15, LVCMOS33). They are active-high: it reads 1 when the switch is ON.
+A 2-position DIP switch, D19 and C19 (bank 15, LVCMOS33). They are active-high, it reads 1 when the switch is ON.

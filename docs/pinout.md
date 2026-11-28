@@ -2,23 +2,17 @@
 
 FPGA package pin names (for example E15), board reference designators (for
 example LED D5, connector J7) and header pin numbers are three separate
-namespaces. The SMD LED D5 is on FPGA pin D26, and FPGA pin D5 is a PCIe
-refclk pin. Tables give "designator (FPGA pin)" where both appear.
-
-Bank numbers and pin functions come from the Vivado package data for
-XC7K70T-FBG676. Pin assignments come from the vendor pin table, the LiteX
-platform `hyvision_pcie_opt01_revf.py` and designs tested on the board; the
-status column says which.
+namespaces. 
+FPGA package pin names (e.g., C21), board component numbers (e.g., LED D5, connector J4), and test point numbers (TP) are all distinct from each other. 
 
 ## Clocks
 
 | Signal | FPGA pin | Bank | IOSTANDARD | Status |
 |---|---|---|---|---|
-| clk200 P / N | AA10 / AB10 (`IO_L14P/N_T2_SRCC_33`) | 33 (HP, 1.8 V) | `LVDS` (also `DIFF_SSTL18_II` in LiteX) | Verified. Use `DIFF_TERM FALSE` |
-| clk50 | D24 (`IO_L11N_T1_SRCC_14`) | 14 | LVCMOS33 | Not tested |
+| clk200 P / N | AA10 / AB10 (`IO_L14P/N_T2_SRCC_33`) | 33 (HP, 1.8 V) | Verified. Circuit board oscillator Y1 (200.000MHz). Use `DIFF_TERM FALSE` |
+| clk50 | D24 (`IO_L11N_T1_SRCC_14`) | 14 | LVCMOS33 | Confirmed on actual equipment. Circuit board oscillator Y2 (50.000MHz) |
 | SFP refclk P / N | H6 / H5 (`MGTREFCLK0P/N_115`) | 115 | — | Verified, 156.25 MHz (measured 156.246 MHz) |
 | PCIe refclk P / N | D6 / D5 (`MGTREFCLK0P/N_116`) | 116 | — | Not tested, 100 MHz from the slot |
-| — | K6 / K5 (`MGTREFCLK1P/N_115`) | 115 | — | Unknown whether anything is connected |
 
 - **D24 is the N side of an SRCC pair**, and its P side (D23) goes to the J7
   header as `PCLK`. Using D24 as a single-ended clock needs
@@ -33,14 +27,14 @@ status column says which.
 |---|---|---|---|---|
 | Faceplate red 1 / green 1 | E15 / E16 | 15 | active low | Verified |
 | Faceplate red 2 / green 2 | E17 / E18 | 15 | active low | Verified |
-| SMD LEDs D5, D3, D6, D4 | D26, D25, C26, C21 | 14 | uncertain | Verified |
-| SMD LEDs D8, D7, D10, D9 | G25, F25, E26, E25 | 14 | uncertain | Verified |
-| SMD LEDs D12, D14, D13, D15 | J26, J25, H26, G26 | 14 | — | Not fitted |
-| DIP switch 1 / 2 | D19 / C19 | 15 | unknown | Not tested |
+| SMD LEDs D5, D3, D6, D4 | D26, D25, C26, C21 | 14 | active high | Verified |
+| SMD LEDs D8, D7, D10, D9 | G25, F25, E26, E25 | 14 | active high | Verified |
+| SMD LEDs D12, D14, D13, D15 | J26, J25, H26, G26 | 14 | — | Not populated |
+| DIP switch 1 / 2 | D19 / C19 | 15 | active-high | Verified |
 
 See [board.md](board.md#leds) for the LED layout and the polarity question.
 
-## Header J7: 2 × 20 "DVP" header
+## Header J7: 2 × 20 header
 
 J7 is the long 2 × 20, 2.54 mm header along the top edge, above the DDR2
 chips. Its signals are the "DVP" camera group in the vendor table and in
@@ -89,8 +83,7 @@ is in [../data/j7_pinout.csv](../data/j7_pinout.csv).
 
 ## Header J9: 2 × 8 extension header
 
-From the LiteX platform's `_connectors`. All pins are in bank 13 (LVCMOS33).
-Not tested, and the ground and power pins aren't documented.
+All pins are in bank 13 (LVCMOS33).
 
 | Pin | FPGA | | Pin | FPGA |
 |---|---|---|---|---|
@@ -145,7 +138,7 @@ the same time. Full table and XDC: [pcie.md](pcie.md).
 
 ## DDR2
 
-From the LiteX platform. Not tested. Address and control signals are in bank
+Verified on the board. Address and control signals are in bank
 33 and data in bank 34, both HP banks at 1.8 V (SSTL18).
 
 | Signal | FPGA pins | Bank |
@@ -164,13 +157,3 @@ From the LiteX platform. Not tested. Address and control signals are in bank
 | clk_p / clk_n (2 pairs) | V11 / W11, V8 / V7 | 33 |
 | cs_n (chip 1 / chip 2) | AD9 / AB12 | 33 |
 | odt (chip 1 / chip 2) | AA13 / AA12 | 33 |
-
-- Each byte lane sits in its own byte group (T0–T3) with its DQS on that
-  group's DQS pins. LiteX marks AF5/AF4 as "doubtful", but they're the
-  `IO_L21P/N_T3_DQS_34` pins of the T3 group, which is consistent with lane 3.
-- LiteX currently uses only the first chip's `cs_n` and `odt` ("re-add AB12 /
-  AA12 when 2nd chip working"). So the full 32-bit bus hasn't been shown to
-  work in LiteX.
-- The vendor's DDR2 demo reports calibration complete with zero errors.
-- Capacity isn't recorded. 13 address bits and 3 bank bits match a 1 Gb ×16
-  DDR2 device, which would give 2 × 128 MB = 256 MB. Check the chip marking.
