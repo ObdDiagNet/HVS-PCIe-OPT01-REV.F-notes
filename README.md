@@ -69,8 +69,8 @@ measured on the board.
 | 14 | HR | 3.3 V (LVCMOS33) | J7 header (part), SMD LEDs, 50 MHz clock, config flash |
 | 15 | HR | 3.3 V (LVCMOS33) | Faceplate LEDs, DIP switches, test points |
 | 16 | HR | 3.3 V (LVCMOS33) | SFP control/I2C, PCIe PERST#, test points |
-| 33 | **HP** | 1.8 V | 200 MHz clock, DDR2 address/control |
-| 34 | **HP** | 1.8 V | DDR2 data |
+| 33 | HP | 1.8 V | 200 MHz clock, DDR2 address/control |
+| 34 | HP | 1.8 V | DDR2 data |
 | 0 | config | 1.8 V | JTAG (VREF 1.8 V) |
 | 115 | GTX | — | SFP CN1 (lane 3), SFP CN2 (lane 2), 156.25 MHz refclk |
 | 116 | GTX | — | PCIe lanes 0–3, 100 MHz PCIe refclk |

@@ -48,7 +48,7 @@ Molex 1.25 mm 51021-0600
 
 ## Software
 
-Use openFPGALoader (on Ubuntu: `sudo apt install openfpgaloader`). See [ubuntu_setup.md](ubuntu_setup.md) for installation.
+Use openFPGALoader (on Ubuntu: `sudo apt install openfpgaloader`).
 
 Check detection:
 
@@ -58,12 +58,12 @@ openFPGALoader -c ft232 --detect
 
 If everything is connected correctly, it reports idcode `0x364c093`, manufacturer xilinx, family kintex7, model xc7k160t, irlength 6.
 
-Program SRAM (lost at power-off):
+Program SRAM:
 
 ```sh
 openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -m design.bit
 ```
 
-Back up the flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
+Program flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
 ```sh
 openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -f --verify design.bit
