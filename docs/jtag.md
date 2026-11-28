@@ -45,12 +45,6 @@ Molex 1.25 mm 51021-0600
 - All four channels (1–4) use the same circuit, so any signal can go on any channel. The table above is an example.
 - Do not connect the FT232HL's 3V3 to the board's VREF.
 
-### Caution: level shifter voltage range
-
-The AE-LCNV4-MOSFET manual gives a **minimum LV voltage of 2.5 V** (from the absolute maximum ratings table). This board's JTAG voltage (about 1.9 V) is below that, so **this use is outside the module's specification**.
-
-With the wiring above, JTAG detection and SRAM programming worked without problems on this board. If operation becomes unstable, try a lower TCK frequency or use a level-shifter IC rated for 1.8 V.
-
 ## Software
 
 Use openFPGALoader (on Ubuntu: `sudo apt install openfpgaloader`). See [ubuntu_setup.md](ubuntu_setup.md) for installation.
