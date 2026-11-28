@@ -19,7 +19,17 @@ Molex 1.25 mm 51021-0600
 - VREF is a voltage the board supplies. The programmer uses it as the reference for signal levels. Do not drive voltage into it from outside.
 - **Do not connect a 3.3 V programmer directly.** You need level shifting.
 
-### Wiring table
+## Programmers
+
+| Programmer | 1.8 V | Notes |
+|---|---|---|
+| AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | yes | Works with the Vivado hardware manager. Used for the tested designs |
+| Digilent JTAG-HS2 / HS3 | yes (1.8–5 V) | Works with both Vivado and openFPGALoader |
+| FT232H / FT2232H module | **no** (3.3 V) | Needs a level shifter that supports 1.8 V. With openFPGALoader |
+
+![Xilinx-compatible USB JTAG programmer clone](images/programmer.png)
+
+### Wiring table for FT232H programmer
 
 | Board JTAG (from DIP switch side) | Signal | Level shifter LV side | Level shifter HV side | AE-FT232HL |
 |---|---|---|---|---|
