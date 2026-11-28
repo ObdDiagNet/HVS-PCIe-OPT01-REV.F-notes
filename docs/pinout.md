@@ -44,8 +44,6 @@ See [board.md](board.md#leds) for the LED layout and the polarity question.
 | TP7 | C17 | | TP8 | D18 |
 | TP9 | C18 | | TP10 | NC |
 
-- TP10 is not connected to the FPGA.
-
 ## Header J7: 2 × 20 header
 
 J7 is the long 2 × 20, 2.54 mm header along the top edge, above the DDR2

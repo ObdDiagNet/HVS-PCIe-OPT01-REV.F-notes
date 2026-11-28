@@ -34,13 +34,10 @@ confirmed on real hardware, and mark everything else as unverified.
 | [docs/pinout.md](docs/pinout.md) | Pinout: clocks, LEDs, switches, test points, J7 and J9 headers, SFP, PCIe, DDR2 |
 | [docs/sfp.md](docs/sfp.md) | 1000BASE-X on the SFP cages: the 156.25 MHz refclk problem and the fix, verified results |
 | [docs/jtag.md](docs/jtag.md) | JTAG connectors J11/J13, 1.8 V levels, programming commands |
-| [docs/uart.md](docs/uart.md) | UART on J7 (DTX/DRX), wiring to a USB-UART adapter |
 | [docs/pcie.md](docs/pcie.md) | PCIe lanes, reference clock, PERST#, GT sites |
-| [docs/build_setup.md](docs/build_setup.md) | Tool versions used, building with Vivado on Windows and Linux, LiteX |
 | [constraints/](constraints/) | Master XDC for the whole board (everything commented out) and a PCIe XDC |
 | [data/j7_pinout.csv](data/j7_pinout.csv) | J7 pin map in machine-readable form |
-| [patches/](patches/) | Proposed comment patch for the LiteX-WR-NIC target (UART location) |
-| [examples/vivado-bringup/](examples/vivado-bringup/) | Bring-up bitstream: LEDs, switches, both clocks, UART "hello" on J7 |
+| [examples/](examples/) | Bring-up bitstream: LEDs, switches, both clocks, UART "hello" on J7 |
 
 ## Key points to know first
 

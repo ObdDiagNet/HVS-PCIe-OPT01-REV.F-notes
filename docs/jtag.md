@@ -2,7 +2,8 @@
 
 ## JTAG connector on the board
 
-The board has a 6-pin JTAG connector J13. Pin order, **counting from the DIP switch side**:
+The board has two 6-pin JTAG connectors, **J11** and **J13**, with the same
+signals. Pin order, **counting from the DIP switch side**:
 
 Molex 1.25 mm 51021-0600
 
