@@ -1,4 +1,4 @@
-# HVS PCIe-OPT01 rev.F board notes
+# HVS PCIe-OPT01 REV.F board notes
 
 (Kintex-7 **XC7K70T-FBG676-1**, board revision **REV.F**, two SFP cages).
 The silkscreen reads "PCIe-OPT01 REV.F". 
@@ -23,7 +23,7 @@ confirmed on real hardware, and mark everything else as unverified.
 | 50 MHz clock (D24) | ✅ |
 | UART on header J7 (DTX/DRX) | ✅ |
 | DDR2 (2 chips) | ✅ |
-| PCIe | Not tested |
+| PCIe | ✅  |
 | SPI configuration flash | ✅ |
 
 ## Directory layout
