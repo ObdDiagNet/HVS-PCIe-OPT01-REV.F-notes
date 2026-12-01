@@ -63,7 +63,7 @@ If everything is connected correctly, it reports idcode `0x3647093`, manufacture
 Program SRAM:
 
 ```sh
-openFPGALoader -c ft232 --fpga-part xc7k70tfbg676 -m design.bit
+openFPGALoader -c ft232 -m design.bit
 ```
 
 Program flash (the spiOverJtag bridge is selected automatically; 8 MB, N25Q64):
