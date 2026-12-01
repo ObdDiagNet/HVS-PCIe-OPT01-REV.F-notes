@@ -34,6 +34,7 @@ Molex 1.25 mm 51021-0600
 
 **Note:** You can use a simple programmer based on ft232h and level shifter, see https://github.com/applesorce/HVS-PCIe-DP01-notes/blob/main/docs/jtag.md
 <br>
+<br>
 
 ### Wiring table for FT232H programmer
 
