@@ -7,6 +7,8 @@ There is almost no official SDK or documentation for this card. These notes
 collect the pinout, clocks, bank voltages and the SFP/GTX settings that were
 confirmed on real hardware, and mark everything else as unverified.
 
+<img src="docs/images/xc7k70t.png">
+
 ## Verified functionality
 
 | Item | Status |
