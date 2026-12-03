@@ -11,7 +11,7 @@ almost no official SDK or examples.
 | FPGA | Xilinx Kintex-7 **XC7K70T-FBG676-1** | Recognized via JTAG (IDCODE 0x3647093). Chip markings are hidden by the heatsink and cannot be confirmed. |
 | DDR2 | Samsung **K4T1G164QG-BCE7** × 2 (1Gbit 64M × 16-bit = 128MB) | Verified on the board |
 | Config flash | Micron **N25Q64**(64Mbit / 8MB SPI) | Detected by openFPGALoader | 
-| Clocks | 200 MHz differential oscillator (AA10/AB10); 50 MHz oscillator (D24); 156.25 MHz GTX refclk (MGTREFCLK0_115) | 200 MHz, 50 MHz and 156.25 MHz verified; 156.25 MHz measured at 156.246 MHz |
+| Clocks | 200 MHz differential oscillator (AA10/AB10); 50 MHz oscillator (D24); 156.25 MHz GTX refclk (MGTREFCLK0_115) | 200 MHz, 50 MHz and 156.25 MHz verified |
 | Optical | 2 SFP cages: CN1 (upper) and CN2 (lower) | Both verified with 1G modules |
 | Host interface | PCIe edge connector, x4 wired | Tested |
 | Headers | J7 (2×20), J9 (2×8 extension), J11 and J13 (6-pin JTAG) |
@@ -81,4 +81,4 @@ cage). Active low, verified.
 | D10 | E26 | 14 |
 | D9 | E25 | 14 |
 
-D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not mounted.
+D12 (J26), D14 (J25), D13 (H26) and D15 (G26) not populated.
