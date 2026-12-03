@@ -12,7 +12,7 @@ FPGA package pin names (e.g., C21), board component numbers (e.g., LED D5, conne
 | clk200 P / N | AA10 / AB10 (`IO_L14P/N_T2_SRCC_33`) | 33 (HP, 1.8 V) | Verified. Circuit board oscillator Y1 (200.000MHz). Use `DIFF_TERM FALSE` |
 | clk50 | D24 (`IO_L11N_T1_SRCC_14`) | 14 | LVCMOS33 | Confirmed on actual equipment. Circuit board oscillator Y2 (50.000MHz) |
 | SFP refclk P / N | H6 / H5 (`MGTREFCLK0P/N_115`) | 115 | — | Verified, 156.25 MHz (measured 156.246 MHz) |
-| PCIe refclk P / N | D6 / D5 (`MGTREFCLK0P/N_116`) | 116 | — | Not tested, 100 MHz from the slot |
+| PCIe refclk P / N | D6 / D5 (`MGTREFCLK0P/N_116`) | 116 | — | 100 MHz from the slot |
 
 - **D24 is the N side of an SRCC pair**, and its P side (D23) goes to the J7
   header as `PCLK`. Using D24 as a single-ended clock needs
