@@ -54,10 +54,7 @@ See [board.md](board.md#leds) for the LED layout and the polarity question.
 ## Header J7: 2 × 20 header
 
 J7 is the long 2 × 20, 2.54 mm header along the top edge, above the DDR2
-chips. Its signals are the "DVP" camera group in the vendor table and in
-LiteX, and every signal is named on the silkscreen. LiteX-WR-NIC uses three
-of them: **DTX/DRX for the console UART**, LVAL for PPS out and FVAL for the
-WR clock out.
+chips.
 
 ![J7 header](images/j7_header.svg)
 
