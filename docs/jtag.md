@@ -16,7 +16,6 @@ Molex 1.25 mm 51021-0600
 | 5 | GND |
 | 6 | VREF |
 
-- **Measured VREF to GND is about 1.9 V.** JTAG runs from the FPGA's Bank 0 (VCCO_0), so treat it as a **1.8 V interface**.
 - VREF is a voltage the board supplies. The programmer uses it as the reference for signal levels. Do not drive voltage into it from outside.
 - **Do not connect a 3.3 V programmer directly.** You need level shifting.
 
@@ -53,7 +52,7 @@ Molex 1.25 mm 51021-0600
 
 ## Software
 
-Use openFPGALoader.
+Use openFPGALoader or Vivado hardware manager.
 
 Check detection:
 
