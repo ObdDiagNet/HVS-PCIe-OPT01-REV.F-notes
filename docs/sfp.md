@@ -28,9 +28,7 @@ VCO       = refclk × CPLL_FBDIV × CPLL_FBDIV_45 = 156.25 MHz × 4 × 5 = 3125 
 line rate = VCO × 2 / OUT_DIV                   = 3125 × 2 / 4     = 1.5625 Gb/s
 ```
 
-That's 25 % too fast. Two boards (or the two cages of one board) still link
-to each other, because both ends are wrong in the same way, which makes the
-problem easy to miss.
+That's 25 % too fast.
 
 ### Fix 1: CPLL feedback divider
 
