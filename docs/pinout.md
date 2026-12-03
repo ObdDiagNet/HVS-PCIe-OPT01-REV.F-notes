@@ -1,4 +1,4 @@
-# HVS PCIe-OPT01 rev.F pinout
+# HVS PCIe-OPT01 REV.F pinout
 
 FPGA package pin names (for example E15), board reference designators (for
 example LED D5, connector J7) and header pin numbers are three separate
