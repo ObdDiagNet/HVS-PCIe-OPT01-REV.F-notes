@@ -27,7 +27,7 @@ Molex 1.25 mm 51021-0600
 | [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | yes (1.8–5 V) | Works with both Vivado and openFPGALoader |
 | FT232H / FT2232H module | **no** (3.3 V) | Needs a level shifter that supports 1.8 V. With openFPGALoader |
 
-**Note:** do not use openFPGALoader from UBUNTU repositories, it is outdated, download and build it from https://github.com/trabucayre/openFPGALoader/
+**Note:** do not use openFPGALoader from Ubuntu repository, it is outdated, download and build it from https://github.com/trabucayre/openFPGALoader/
 
 <img src="images/programmer.png" alt="Xilinx-compatible USB JTAG programmer clone" width="300" height="250">
 
