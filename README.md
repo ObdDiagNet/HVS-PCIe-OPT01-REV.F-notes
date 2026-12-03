@@ -76,7 +76,7 @@ measured on the board.
 | 0 | config | 1.8 V | JTAG (VREF 1.8 V) |
 | 115 | GTX | — | SFP CN1 (lane 3), SFP CN2 (lane 2), 156.25 MHz refclk |
 | 116 | GTX | — | PCIe lanes 0–3, 100 MHz PCIe refclk |
-<br>
+
 | Use | Pin | Status |
 |---|---|---|
 | Clock, 200 MHz | AA10 / AB10 (LVDS) | Verified |
