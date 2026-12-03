@@ -1,7 +1,6 @@
 # HVS PCIe-OPT01 REV.F board overview
 
-The board is the **HVS PCIe-OPT01** from HyVISION SYSTEM. Its silkscreen
-reads "HVS / HyVISION SYSTEM", "PCIe-OPT01" and "REV.F". It's a PCIe card
+The board is the **HVS PCIe-OPT01** from HyVISION SYSTEM.  It's a PCIe card
 with a Kintex-7, two SFP cages on the bracket and DDR2 memory and has
 almost no official SDK or examples.
 
