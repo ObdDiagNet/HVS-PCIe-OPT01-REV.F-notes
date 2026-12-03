@@ -87,10 +87,6 @@ measured on the board.
 | SFP CN1 TX_DISABLE / LOS / RS0 / RS1 | B9 / C11 / D9 / D11 | Verified |
 | UART TX / RX (J7 DTX / DRX) | T19 / U19 (LVCMOS33) | Verified |
 
-## Related repositories
-
-- [enjoy-digital/litex_wr_nic](https://github.com/enjoy-digital/litex_wr_nic):  LiteX-based White Rabbit NIC
-
 ## License
 
 [BSD-2-Clause](LICENSE)
