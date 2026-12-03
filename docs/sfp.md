@@ -92,25 +92,3 @@ For 1.25 Gb/s, drive **RS0 and RS1 low** (rate select = low rate), the same
 as the LiteX-WR-NIC target, and drive **TX_DISABLE low**. Pins for both cages
 are in [pinout.md](pinout.md#sfp-cages).
 
-## Other designs on this board
-
-- **LiteX-WR-NIC** (White Rabbit) runs a GTX at 1.25 Gb/s on either cage
-  (`--sfp 0` or `--sfp 1`). According to the target source it doesn't use
-  the 156.25 MHz oscillator: it makes a 125 MHz reference from the 200 MHz
-  clock through an MMCM that White Rabbit can phase-shift.
-- The **vendor IBERT demo** loops a fibre between the cages and reports a
-  link on quad 115 channel 2 (CN2) at about 2.46 Gb/s, with zero errors and
-  an open-area eye scan.
-
-## Checking the line rate
-
-If a link only comes up board-to-board, check the rate before anything else.
-In the implemented design:
-
-```tcl
-report_property [get_cells -hierarchical -filter {REF_NAME == GTXE2_CHANNEL}] CPLL_FBDIV*
-```
-
-`CPLL_FBDIV 4` and `CPLL_FBDIV_45 4` with a 156.25 MHz refclk is correct for
-1.25 Gb/s. On the running board, a GMII clock of 125.0 MHz (for example
-measured with a frequency counter in the design) confirms the rate.
