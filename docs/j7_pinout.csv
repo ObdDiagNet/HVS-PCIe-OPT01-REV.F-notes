@@ -31,11 +31,11 @@ column,row,pin,silk_label,fpga_pin,note
 15,top,30,CC_D1,T22,
 16,bottom,31,CC_D2,R21,
 16,top,32,CC_D3,T20,
-17,bottom,33,LVAL,U20,PPS output in litex_wr_nic
-17,top,34,FVAL,T18,WR clock output in litex_wr_nic
+17,bottom,33,LVAL,U20,
+17,top,34,FVAL,T18,
 18,bottom,35,DVAL,M20,
 18,top,36,PCLK,D23,
-19,bottom,37,DTX,T19,WR UART FPGA TX - adapter RXD
-19,top,38,DRX,U19,WR UART FPGA RX - adapter TXD
+19,bottom,37,DTX,T19,
+19,top,38,DRX,U19,
 20,bottom,39,unlabelled,,GND
 20,top,40,unlabelled,,GND
