@@ -1,11 +1,11 @@
-# HVS PCIe-OPT01 REV.F board notes
+# HyVision PCIe-OPT01 REV.F board notes
 
-(Kintex-7 **XC7K70T-FBG676-1**, board revision **REV.F**, two SFP cages).
+(Kintex-7 **XC7K70T-FBG676-1**, board revision **F**, two SFP cages).
 The silkscreen reads "PCIe-OPT01 REV.F". 
 
 There is almost no official SDK or documentation for this card. These notes
 collect the pinout, clocks, bank voltages and the SFP/GTX settings that were
-confirmed on real hardware, and mark everything else as unverified.
+confirmed on real hardware.
 
 <img src="docs/images/xc7k70t.png">
 
@@ -13,10 +13,10 @@ confirmed on real hardware, and mark everything else as unverified.
 
 | Item | Status |
 |---|---|
-| JTAG detection and SRAM programming | ✅ openFPGALoader + FT232H |
+| JTAG detection and SRAM programming | ✅ |
 | 200 MHz differential clock (AA10/AB10) | ✅ |
 | Faceplate LEDs E15–E18 (active low) | ✅ |
-| SFP reference clock, 156.25 MHz on MGTREFCLK0_115 (H6/H5) | ✅ measured 156.246 MHz |
+| SFP reference clock, 156.25 MHz on MGTREFCLK0_115 (H6/H5) | ✅ |
 | SFP CN1, 1000BASE-X (1G optical Ethernet) | ✅ |
 | SFP CN2, 1000BASE-X (1G optical Ethernet) | ✅ |
 | Faceplate SMD LEDs | ✅ |
