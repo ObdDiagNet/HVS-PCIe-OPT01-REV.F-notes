@@ -1,19 +1,18 @@
 # HVS PCIe-OPT01 REV.F board overview
 
-The board is the **HVS PCIe-OPT01** from HyVISION SYSTEM.  It's a PCIe card
-with a Kintex-7, two SFP cages on the bracket and DDR2 memory and has
-almost no official SDK or examples.
+The board is the **HVS PCIe-OPT01** from HyVISION system.  It's a PCIe card
+with a Kintex-7, two SFP cages on the bracket and DDR2 memory.
 
 ## Main components
 
 | Item | Details | Source |
 |---|---|---|
-| FPGA | Xilinx Kintex-7 **XC7K70T-FBG676-1** | Recognized via JTAG (IDCODE 0x3647093). Chip markings are hidden by the heatsink and cannot be confirmed. |
+| FPGA | Xilinx Kintex-7 **XC7K70T-FBG676-1** | Recognized via JTAG (IDCODE 0x3647093). |
 | DDR2 | Samsung **K4T1G164QG-BCE7** × 2 (1Gbit 64M × 16-bit = 128MB) | Verified on the board |
 | Config flash | Micron **N25Q64**(64Mbit / 8MB SPI) | Detected by openFPGALoader | 
 | Clocks | 200 MHz differential oscillator (AA10/AB10); 50 MHz oscillator (D24); 156.25 MHz GTX refclk (MGTREFCLK0_115) | 200 MHz, 50 MHz and 156.25 MHz verified |
 | Optical | 2 SFP cages: CN1 (upper) and CN2 (lower) | Both verified with 1G modules |
-| Host interface | PCIe edge connector, x4 wired | Tested |
+| Host interface | PCIe edge connector, x4 wired | Verified |
 | Headers | J7 (2×20), J9 (2×8 extension), J11 and J13 (6-pin JTAG) |
 | Cooling | Heatsink and fan on the FPGA |
 

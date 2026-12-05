@@ -3,7 +3,7 @@
 ## JTAG connector on the board
 
 The board has two 6-pin JTAG connectors, **J11** and **J13**, with the same
-signals. J11 is not populated. J13 pin order, **counting from the DIP switch side**:
+pinout. J11 is not populated. J13 pin order, counting from the DIP switch side:
 
 Molex 1.25 mm 51021-0600
 
@@ -16,7 +16,7 @@ Molex 1.25 mm 51021-0600
 | 5 | GND |
 | 6 | VREF |
 
-- VREF is a voltage the board supplies. The programmer uses it as the reference for signal levels. Do not drive voltage into it from outside.
+- VREF is a voltage the programmer uses as the reference for signal levels. Do not drive voltage into it from outside.
 - **Do not connect a 3.3 V programmer directly.** You need level shifting.
 
 ## Programmers
@@ -33,22 +33,6 @@ Molex 1.25 mm 51021-0600
 
 **Note:** You can use a simple programmer based on ft232h and level shifter, see https://github.com/applesorce/HVS-PCIe-DP01-notes/blob/main/docs/jtag.md
 <br>
-<br>
-
-### Wiring table for FT232H programmer
-
-| Board JTAG (from DIP switch side) | Signal | Level shifter LV side | Level shifter HV side | AE-FT232HL |
-|---|---|---|---|---|
-| 1 | TMS | LV4 (pin 7) | HV4 (pin 6) | J2-10 AD3 |
-| 2 | TDI | LV2 (pin 11) | HV2 (pin 2) | J2-8 AD1 |
-| 3 | TDO | LV3 (pin 8) | HV3 (pin 5) | J2-9 AD2 |
-| 4 | TCK | LV1 (pin 12) | HV1 (pin 1) | J2-7 AD0 |
-| 5 | GND | GND (pin 10) | GND (pin 3) | J2-6 GND |
-| 6 | VREF | LV (pin 9) | HV (pin 4) | J2-3 3V3 |
-
-- Level shifter power pins: connect LV to the board's VREF (about 1.9 V) and HV to the FT232HL's 3V3.
-- All four channels (1–4) use the same circuit, so any signal can go on any channel. The table above is an example.
-- Do not connect the FT232HL's 3V3 to the board's VREF.
 
 ## Software
 
