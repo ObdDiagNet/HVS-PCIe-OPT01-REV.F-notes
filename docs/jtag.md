@@ -21,11 +21,11 @@ Molex 1.25 mm 51021-0600
 
 ## Programmers
 
-| Programmer | 1.8 V | Notes |
+| Programmer | 1.8V | Notes |
 |---|---|---|
 | AMD/Xilinx Platform Cable USB II, or Vivado-compatible clones | yes | Works with the Vivado hardware manager. Used for the tested designs |
-| [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | yes (1.8–5 V) | Works with both Vivado and openFPGALoader |
-| FT232H / FT2232H module | **no** (3.3 V) | Needs a level shifter that supports 1.8 V. With openFPGALoader |
+| [Digilent JTAG-HS2 / HS3](https://digilent.com/shop/jtag-hs3-programming-cable/) | yes (1.8–5V) | Works with both Vivado and openFPGALoader |
+| FT232H / FT2232H module | **no** (3.3V) | Needs a level shifter that supports 1.8V. With openFPGALoader |
 
 **Note:** do not use openFPGALoader from Ubuntu repository, it is outdated, download and build it from https://github.com/trabucayre/openFPGALoader/
 
